@@ -1,0 +1,267 @@
+{
+  "nama_model": "Varian 3 - Naive Bayes",
+  "tanggal_dibuat": "2026-12-04",
+  "versi_sklearn": "1.6.1",
+  "kolom_input": [
+    "duration",
+    "amount",
+    "age",
+    "status",
+    "credit_history",
+    "savings",
+    "employment_duration",
+    "installment_rate",
+    "present_residence",
+    "property",
+    "number_credits",
+    "job",
+    "people_liable",
+    "telephone",
+    "foreign_worker",
+    "purpose",
+    "personal_status_sex",
+    "other_debtors",
+    "other_installment_plans",
+    "housing"
+  ],
+  "fitur_numerik": [
+    "duration",
+    "amount",
+    "age",
+    "status",
+    "credit_history",
+    "savings",
+    "employment_duration",
+    "installment_rate",
+    "present_residence",
+    "property",
+    "number_credits",
+    "job",
+    "people_liable",
+    "telephone",
+    "foreign_worker"
+  ],
+  "fitur_kategorik": [
+    "purpose",
+    "personal_status_sex",
+    "other_debtors",
+    "other_installment_plans",
+    "housing"
+  ],
+  "nilai_kategorik": {
+    "purpose": [
+      "0",
+      "1",
+      "10",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "8",
+      "9"
+    ],
+    "personal_status_sex": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "other_debtors": [
+      "1",
+      "2",
+      "3"
+    ],
+    "other_installment_plans": [
+      "1",
+      "2",
+      "3"
+    ],
+    "housing": [
+      "1",
+      "2",
+      "3"
+    ]
+  },
+  "rentang_numerik": {
+    "duration": [
+      4.0,
+      60.0
+    ],
+    "amount": [
+      250.0,
+      15945.0
+    ],
+    "age": [
+      19.0,
+      75.0
+    ],
+    "status": [
+      1.0,
+      4.0
+    ],
+    "credit_history": [
+      0.0,
+      4.0
+    ],
+    "savings": [
+      1.0,
+      5.0
+    ],
+    "employment_duration": [
+      1.0,
+      5.0
+    ],
+    "installment_rate": [
+      1.0,
+      4.0
+    ],
+    "present_residence": [
+      1.0,
+      4.0
+    ],
+    "property": [
+      1.0,
+      4.0
+    ],
+    "number_credits": [
+      1.0,
+      4.0
+    ],
+    "job": [
+      1.0,
+      4.0
+    ],
+    "people_liable": [
+      1.0,
+      2.0
+    ],
+    "telephone": [
+      1.0,
+      2.0
+    ],
+    "foreign_worker": [
+      1.0,
+      2.0
+    ]
+  },
+  "target": "credit_risk",
+  "kelas": [
+    "0",
+    "1"
+  ],
+  "label_kelas": {
+    "0": "bad",
+    "1": "good"
+  },
+  "kelas_positif": "bad",
+  "label_kode": {
+    "status": {
+      "1": "Tidak punya rekening giro",
+      "2": "< 0 DM (negatif)",
+      "3": "0 - <200 DM",
+      "4": ">= 200 DM / gaji minimal 1 tahun"
+    },
+    "credit_history": {
+      "0": "Pernah telat membayar",
+      "1": "Rekening kritis / ada kredit lain di bank lain",
+      "2": "Belum pernah ambil kredit / semua kredit lunas tepat waktu",
+      "3": "Kredit yang ada lancar sampai sekarang",
+      "4": "Semua kredit di bank ini lunas tepat waktu"
+    },
+    "purpose": {
+      "0": "Lainnya",
+      "1": "Mobil baru",
+      "2": "Mobil bekas",
+      "3": "Perabot/perlengkapan rumah",
+      "4": "Radio/televisi",
+      "5": "Peralatan rumah tangga",
+      "6": "Perbaikan",
+      "7": "Pendidikan",
+      "8": "Liburan",
+      "9": "Pelatihan ulang",
+      "10": "Usaha/bisnis"
+    },
+    "savings": {
+      "1": "Tidak ada / tidak diketahui",
+      "2": "< 100 DM",
+      "3": "100 - <500 DM",
+      "4": "500 - <1000 DM",
+      "5": ">= 1000 DM"
+    },
+    "employment_duration": {
+      "1": "Menganggur",
+      "2": "< 1 tahun",
+      "3": "1 - <4 tahun",
+      "4": "4 - <7 tahun",
+      "5": ">= 7 tahun"
+    },
+    "installment_rate": {
+      "1": ">= 35% dari pendapatan",
+      "2": "25 - <35% dari pendapatan",
+      "3": "20 - <25% dari pendapatan",
+      "4": "< 20% dari pendapatan"
+    },
+    "personal_status_sex": {
+      "1": "Pria, cerai/berpisah",
+      "2": "Wanita, tidak lajang ATAU pria, lajang",
+      "3": "Pria, menikah/duda",
+      "4": "Wanita, lajang"
+    },
+    "other_debtors": {
+      "1": "Tidak ada",
+      "2": "Pemohon bersama",
+      "3": "Penjamin (guarantor)"
+    },
+    "present_residence": {
+      "1": "< 1 tahun",
+      "2": "1 - <4 tahun",
+      "3": "4 - <7 tahun",
+      "4": ">= 7 tahun"
+    },
+    "property": {
+      "1": "Tidak ada / tidak diketahui",
+      "2": "Mobil atau aset lain",
+      "3": "Tabungan bangunan / asuransi jiwa",
+      "4": "Properti / tanah"
+    },
+    "other_installment_plans": {
+      "1": "Di bank lain",
+      "2": "Di toko/retail",
+      "3": "Tidak ada"
+    },
+    "housing": {
+      "1": "Gratis / menumpang",
+      "2": "Sewa",
+      "3": "Milik sendiri"
+    },
+    "number_credits": {
+      "1": "1",
+      "2": "2-3",
+      "3": "4-5",
+      "4": ">= 6"
+    },
+    "job": {
+      "1": "Pengangguran/tidak terampil, bukan penduduk tetap",
+      "2": "Tidak terampil, penduduk tetap",
+      "3": "Karyawan/pegawai terampil",
+      "4": "Manajer/wiraswasta/profesional berkeahlian tinggi"
+    },
+    "people_liable": {
+      "1": "3 orang atau lebih",
+      "2": "0 sampai 2 orang"
+    },
+    "telephone": {
+      "1": "Tidak ada",
+      "2": "Ada (atas nama sendiri)"
+    },
+    "foreign_worker": {
+      "1": "Ya",
+      "2": "Tidak"
+    }
+  },
+  "metrik_uji": {
+    "accuracy": 0.77,
+    "macro_f1": 0.7178
+  }
+}

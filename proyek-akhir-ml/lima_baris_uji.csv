@@ -1,0 +1,6 @@
+duration,amount,age,status,credit_history,savings,employment_duration,installment_rate,present_residence,property,number_credits,job,people_liable,telephone,foreign_worker,purpose,personal_status_sex,other_debtors,other_installment_plans,housing,y_aktual,y_prediksi_colab
+15,2511,23,1,2,1,1,1,4,3,1,3,2,1,2,0,2,1,3,1,1,0
+4,3380,37,4,4,1,4,1,1,1,1,3,1,1,2,0,2,1,3,2,1,1
+12,1574,50,4,2,1,3,4,2,1,1,3,2,1,2,2,3,1,3,2,1,1
+12,930,65,4,4,5,5,4,4,1,4,3,2,1,2,3,3,1,3,2,1,1
+48,4308,24,1,2,1,2,3,4,2,1,3,2,1,2,9,2,1,3,1,0,0
