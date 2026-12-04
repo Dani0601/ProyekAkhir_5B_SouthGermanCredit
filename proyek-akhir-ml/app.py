@@ -47,46 +47,59 @@ st.markdown(
     [data-testid="stSidebar"] > div:first-child {padding-top:1.4rem;}
     [data-testid="stSidebar"] * {color:#dce7f5;}
 
-    /* --- Menu navigasi (radio) di sidebar ---------------------------
-       min-height + box-sizing + flex memastikan SEMUA item (terpilih
-       maupun tidak) punya tinggi dan perataan konten yang sama persis,
-       supaya kotaknya tidak lagi terlihat beda ukuran. */
-    [data-testid="stSidebar"] [data-testid="stRadio"] label {
-        background:#142238; border:1px solid #263750;
-        padding:11px 13px; border-radius:10px; margin:5px 0;
-        min-height:44px; box-sizing:border-box;
-        display:flex; align-items:center;
-        transition:.18s;
-    }
-    [data-testid="stSidebar"] [data-testid="stRadio"] label:hover {background:#1b304c; border-color:#42638b;}
-    [data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {background:#19365a; border-color:#4d8bd7;}
-    [data-testid="stSidebar"] hr {border-color:#263750;}
-
-    /* label_visibility="collapsed" tidak selalu menyembunyikan label widget
-       di semua versi Streamlit. Dipaksa sembunyi total lewat CSS supaya
-       teks "Navigasi" tidak lagi muncul polos di atas daftar menu. */
+    /* --- Menu navigasi (radio) di sidebar: seragamkan lebar, tinggi, dan jarak --- */
     [data-testid="stSidebar"] [data-testid="stRadio"] [data-testid="stWidgetLabel"] {
-        display:none !important;
+        display: none !important;
     }
 
-    /* BaseWeb (komponen dasar Streamlit) otomatis menebalkan/membesarkan
-       teks dan ikon pada opsi radio yang sedang dipilih. Dipaksa SAMA di
-       semua state supaya kotak menu tidak ikut membesar saat terpilih. */
-    [data-testid="stSidebar"] [data-testid="stRadio"] label {
-        width:100%;
-        box-sizing:border-box;
+    [data-testid="stSidebar"] [data-testid="stRadio"] > div[role="radiogroup"] {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 8px !important;
+        width: 100% !important;
     }
-    [data-testid="stSidebar"] [data-testid="stRadio"] label div[data-testid="stMarkdownContainer"] p {
-        font-size:14px !important;
-        font-weight:500 !important;
-        line-height:1.3 !important;
-        margin:0 !important;
+
+    [data-testid="stSidebar"] [data-testid="stRadio"] > div[role="radiogroup"] > label {
+        background: #142238 !important;
+        border: 1px solid #263750 !important;
+        padding: 11px 14px !important;
+        border-radius: 10px !important;
+        margin: 0 !important;
+        width: 100% !important;
+        min-height: 44px !important;
+        height: 44px !important;
+        box-sizing: border-box !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 10px !important;
+        transition: .18s !important;
     }
-    [data-testid="stSidebar"] [data-testid="stRadio"] label svg {
-        width:18px !important;
-        height:18px !important;
-        flex-shrink:0;
+
+    [data-testid="stSidebar"] [data-testid="stRadio"] > div[role="radiogroup"] > label:hover {
+        background: #1b304c !important;
+        border-color: #42638b !important;
     }
+
+    [data-testid="stSidebar"] [data-testid="stRadio"] > div[role="radiogroup"] > label:has(input:checked) {
+        background: #19365a !important;
+        border-color: #4d8bd7 !important;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stRadio"] > div[role="radiogroup"] > label > div {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stRadio"] > div[role="radiogroup"] > label p {
+        font-size: 14px !important;
+        font-weight: 500 !important;
+        line-height: 1.3 !important;
+        margin: 0 !important;
+        white-space: nowrap !important;
+    }
+
+    [data-testid="stSidebar"] hr {border-color:#263750;}
 
     .brand-mark {display:flex;align-items:center;gap:12px;padding:5px 0 28px;}
     .brand-icon {width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:13px;background:linear-gradient(145deg,#42d6c5,#3984f6);color:#071522;font-size:23px;font-weight:900;box-shadow:0 8px 28px #1e8d9c44;}
@@ -100,13 +113,6 @@ st.markdown(
     .section-heading {font-family:'Manrope',sans-serif;color:#eaf2ff;font-size:16px;font-weight:700;letter-spacing:-.25px;margin:0 0 5px;}
     .section-caption {color:var(--muted);font-size:12px;line-height:1.55;margin-bottom:16px;}
 
-    /* --- Panel ---------------------------------------------------
-       Dipakai lewat st.container(border=True), BUKAN lagi lewat
-       st.markdown('<div class="panel">') yang dibuka-tutup manual.
-       Streamlit membungkus setiap container berbingkai dengan
-       elemen ber-testid stVerticalBlockBorderWrapper; selector di
-       bawah menata ulang bingkai bawaan itu supaya tampilannya sama
-       seperti kelas .panel yang didesain semula. */
     div[data-testid="stVerticalBlockBorderWrapper"] {
         background:linear-gradient(145deg,#142238,#111c2e)!important;
         border:1px solid var(--border)!important;
@@ -114,7 +120,6 @@ st.markdown(
         box-shadow:0 12px 32px #02081735;
     }
     div[data-testid="stVerticalBlockBorderWrapper"] > div {padding:5px 6px;}
-    /* Kelas .panel tetap disediakan untuk kompatibilitas, tidak dipakai lagi di app ini. */
     .panel {background:linear-gradient(145deg,#142238,#111c2e);border:1px solid var(--border);border-radius:16px;padding:21px 22px;box-shadow:0 12px 32px #02081735;margin-bottom:16px;}
 
     .metric-card {background:linear-gradient(145deg,#172943,#111c2e);border:1px solid #2a405e;border-radius:15px;padding:18px 19px;min-height:112px;box-shadow:0 10px 28px #02081730;position:relative;overflow:hidden;}
@@ -384,9 +389,6 @@ if halaman == "Dashboard":
     left, right = st.columns([1.35, 1])
 
     with left:
-        # Seluruh judul + isi panel ditulis DI DALAM satu blok `with`
-        # yang sama, supaya benar-benar terbungkus satu container,
-        # bukan jadi tiga blok lepas seperti sebelumnya.
         with st.container(border=True):
             section_title("Tentang CreditWise")
             st.markdown(
@@ -402,10 +404,10 @@ if halaman == "Dashboard":
             section_title("Alur analisis")
             st.markdown(
                 """
-                1. Masukkan informasi dan karakteristik pemohon.
-                2. Sistem memproses data menggunakan pipeline model.
-                3. Model menghasilkan klasifikasi risiko dan nilai peluang kelas.
-                4. Tinjau hasil sebagai bahan analisis pendukung.
+1. Masukkan informasi dan karakteristik pemohon.
+2. Sistem memproses data menggunakan pipeline model.
+3. Model menghasilkan klasifikasi risiko dan nilai peluang kelas.
+4. Tinjau hasil sebagai bahan analisis pendukung.
                 """
             )
 
