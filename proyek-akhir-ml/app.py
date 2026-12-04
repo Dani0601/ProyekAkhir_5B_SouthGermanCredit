@@ -47,46 +47,67 @@ st.markdown(
     [data-testid="stSidebar"] > div:first-child {padding-top:1.4rem;}
     [data-testid="stSidebar"] * {color:#dce7f5;}
 
-    /* --- Menu navigasi (radio) di sidebar ---------------------------
-       min-height + box-sizing + flex memastikan SEMUA item (terpilih
-       maupun tidak) punya tinggi dan perataan konten yang sama persis,
-       supaya kotaknya tidak lagi terlihat beda ukuran. */
-    [data-testid="stSidebar"] [data-testid="stRadio"] label {
-        background:#142238; border:1px solid #263750;
-        padding:11px 13px; border-radius:10px; margin:5px 0;
-        min-height:44px; box-sizing:border-box;
-        display:flex; align-items:center;
-        transition:.18s;
-    }
-    [data-testid="stSidebar"] [data-testid="stRadio"] label:hover {background:#1b304c; border-color:#42638b;}
-    [data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {background:#19365a; border-color:#4d8bd7;}
-    [data-testid="stSidebar"] hr {border-color:#263750;}
-
-    /* label_visibility="collapsed" tidak selalu menyembunyikan label widget
-       di semua versi Streamlit. Dipaksa sembunyi total lewat CSS supaya
-       teks "Navigasi" tidak lagi muncul polos di atas daftar menu. */
+    /* --- Menu navigasi (radio) di sidebar: paksa penuh lebar & seragam --- */
     [data-testid="stSidebar"] [data-testid="stRadio"] [data-testid="stWidgetLabel"] {
-        display:none !important;
+        display: none !important;
     }
 
-    /* BaseWeb (komponen dasar Streamlit) otomatis menebalkan/membesarkan
-       teks dan ikon pada opsi radio yang sedang dipilih. Dipaksa SAMA di
-       semua state supaya kotak menu tidak ikut membesar saat terpilih. */
-    [data-testid="stSidebar"] [data-testid="stRadio"] label {
-        width:100%;
-        box-sizing:border-box;
+    [data-testid="stSidebar"] [data-testid="stRadio"] > div[role="radiogroup"] {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+        width: 100% !important;
     }
-    [data-testid="stSidebar"] [data-testid="stRadio"] label div[data-testid="stMarkdownContainer"] p {
-        font-size:14px !important;
-        font-weight:500 !important;
-        line-height:1.3 !important;
-        margin:0 !important;
+
+    [data-testid="stSidebar"] [data-testid="stRadio"] > div[role="radiogroup"] > label,
+    [data-testid="stSidebar"] [data-testid="stRadio"] > div[role="radiogroup"] > div {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 0 0 100% !important;
+        box-sizing: border-box !important;
     }
-    [data-testid="stSidebar"] [data-testid="stRadio"] label svg {
-        width:18px !important;
-        height:18px !important;
-        flex-shrink:0;
+
+    [data-testid="stSidebar"] [data-testid="stRadio"] > div[role="radiogroup"] > label {
+        background: #142238 !important;
+        border: 1px solid #263750 !important;
+        padding: 12px 16px !important;
+        border-radius: 12px !important;
+        margin: 0 !important;
+        min-height: 48px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 12px !important;
+        cursor: pointer !important;
+        transition: .18s !important;
     }
+
+    [data-testid="stSidebar"] [data-testid="stRadio"] > div[role="radiogroup"] > label:hover {
+        background: #1b304c !important;
+        border-color: #42638b !important;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stRadio"] > div[role="radiogroup"] > label:has(input:checked) {
+        background: #19365a !important;
+        border-color: #4d8bd7 !important;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stRadio"] > div[role="radiogroup"] > label > div:last-child {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stRadio"] > div[role="radiogroup"] > label p {
+        font-size: 14px !important;
+        font-weight: 600 !important;
+        line-height: 1.3 !important;
+        margin: 0 !important;
+        color: #f1f6ff !important;
+    }
+
+    [data-testid="stSidebar"] hr {border-color:#263750;}
 
     .brand-mark {display:flex;align-items:center;gap:12px;padding:5px 0 28px;}
     .brand-icon {width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:13px;background:linear-gradient(145deg,#42d6c5,#3984f6);color:#071522;font-size:23px;font-weight:900;box-shadow:0 8px 28px #1e8d9c44;}
