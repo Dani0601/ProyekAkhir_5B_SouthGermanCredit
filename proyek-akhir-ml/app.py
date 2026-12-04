@@ -47,7 +47,7 @@ st.markdown(
     [data-testid="stSidebar"] > div:first-child {padding-top:1.4rem;}
     [data-testid="stSidebar"] * {color:#dce7f5;}
 
-    /* --- Menu navigasi (radio) di sidebar: seragamkan lebar, tinggi, dan jarak --- */
+    /* --- Menu navigasi (radio) di sidebar: lebar penuh & seragam --- */
     [data-testid="stSidebar"] [data-testid="stRadio"] [data-testid="stWidgetLabel"] {
         display: none !important;
     }
@@ -55,24 +55,23 @@ st.markdown(
     [data-testid="stSidebar"] [data-testid="stRadio"] > div[role="radiogroup"] {
         display: flex !important;
         flex-direction: column !important;
-        gap: 8px !important;
+        gap: 10px !important;
         width: 100% !important;
     }
 
     [data-testid="stSidebar"] [data-testid="stRadio"] > div[role="radiogroup"] > label {
         background: #142238 !important;
         border: 1px solid #263750 !important;
-        padding: 11px 14px !important;
-        border-radius: 10px !important;
+        padding: 12px 16px !important;
+        border-radius: 12px !important;
         margin: 0 !important;
         width: 100% !important;
-        min-height: 44px !important;
-        height: 44px !important;
+        min-height: 46px !important;
         box-sizing: border-box !important;
         display: flex !important;
         align-items: center !important;
         justify-content: flex-start !important;
-        gap: 10px !important;
+        cursor: pointer !important;
         transition: .18s !important;
     }
 
@@ -86,17 +85,18 @@ st.markdown(
         border-color: #4d8bd7 !important;
     }
 
-    [data-testid="stSidebar"] [data-testid="stRadio"] > div[role="radiogroup"] > label > div {
+    /* Jaga agar teks label konsisten di semua state dan memenuhi lebar */
+    [data-testid="stSidebar"] [data-testid="stRadio"] > div[role="radiogroup"] > label > div:last-child {
+        flex: 1 1 auto !important;
         margin: 0 !important;
-        padding: 0 !important;
     }
 
     [data-testid="stSidebar"] [data-testid="stRadio"] > div[role="radiogroup"] > label p {
         font-size: 14px !important;
-        font-weight: 500 !important;
+        font-weight: 600 !important;
         line-height: 1.3 !important;
         margin: 0 !important;
-        white-space: nowrap !important;
+        color: #f1f6ff !important;
     }
 
     [data-testid="stSidebar"] hr {border-color:#263750;}
