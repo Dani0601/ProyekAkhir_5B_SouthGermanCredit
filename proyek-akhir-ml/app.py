@@ -237,6 +237,14 @@ def page_header(eyebrow, title, subtitle):
 
 
 # ---------------------------------------------------------------------
+# NAVIGASI
+# ---------------------------------------------------------------------
+def pindah_halaman(nama_halaman):
+    """Ubah halaman melalui callback sebelum widget navigasi dirender ulang."""
+    st.session_state["Navigasi"] = nama_halaman
+
+
+# ---------------------------------------------------------------------
 # SIDEBAR
 # ---------------------------------------------------------------------
 with st.sidebar:
@@ -361,16 +369,24 @@ if halaman == "Dashboard":
         with st.container(border=True):
             st.markdown("**Prediksi satu pemohon**")
             st.caption("Isi profil finansial dan karakteristik pemohon untuk mendapatkan hasil klasifikasi.")
-            if st.button("Buka prediksi individu →", use_container_width=True, key="go_individu"):
-                st.session_state["Navigasi"] = "Prediksi Individu"
-                st.rerun()
+            st.button(
+                "Buka prediksi individu →",
+                use_container_width=True,
+                key="go_individu",
+                on_click=pindah_halaman,
+                args=("Prediksi Individu",),
+            )
     with q2:
         with st.container(border=True):
             st.markdown("**Pemrosesan dataset CSV**")
             st.caption("Unggah banyak data sekaligus, tinjau ringkasan hasil, lalu ekspor kembali.")
-            if st.button("Buka prediksi massal →", use_container_width=True, key="go_massal"):
-                st.session_state["Navigasi"] = "Prediksi Massal"
-                st.rerun()
+            st.button(
+                "Buka prediksi massal →",
+                use_container_width=True,
+                key="go_massal",
+                on_click=pindah_halaman,
+                args=("Prediksi Massal",),
+            )
 
 
 # ---------------------------------------------------------------------
