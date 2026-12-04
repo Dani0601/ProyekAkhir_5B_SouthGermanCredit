@@ -1,7 +1,7 @@
 {
   "nama_model": "Varian 3 - Naive Bayes",
   "tanggal_dibuat": "2026-12-04",
-  "versi_sklearn": "1.6.1",
+  "versi_sklearn": "1.9.1",
   "kolom_input": [
     "duration",
     "amount",
