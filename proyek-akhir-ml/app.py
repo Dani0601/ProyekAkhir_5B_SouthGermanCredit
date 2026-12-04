@@ -46,10 +46,48 @@ st.markdown(
     [data-testid="stSidebar"] {background:#0e192a; border-right:1px solid #22334b;}
     [data-testid="stSidebar"] > div:first-child {padding-top:1.4rem;}
     [data-testid="stSidebar"] * {color:#dce7f5;}
-    [data-testid="stSidebar"] [data-testid="stRadio"] label {background:#142238; border:1px solid #263750; padding:11px 13px; border-radius:10px; margin:5px 0; transition:.18s;}
+
+    /* --- Menu navigasi (radio) di sidebar ---------------------------
+       min-height + box-sizing + flex memastikan SEMUA item (terpilih
+       maupun tidak) punya tinggi dan perataan konten yang sama persis,
+       supaya kotaknya tidak lagi terlihat beda ukuran. */
+    [data-testid="stSidebar"] [data-testid="stRadio"] label {
+        background:#142238; border:1px solid #263750;
+        padding:11px 13px; border-radius:10px; margin:5px 0;
+        min-height:44px; box-sizing:border-box;
+        display:flex; align-items:center;
+        transition:.18s;
+    }
     [data-testid="stSidebar"] [data-testid="stRadio"] label:hover {background:#1b304c; border-color:#42638b;}
     [data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {background:#19365a; border-color:#4d8bd7;}
     [data-testid="stSidebar"] hr {border-color:#263750;}
+
+    /* label_visibility="collapsed" tidak selalu menyembunyikan label widget
+       di semua versi Streamlit. Dipaksa sembunyi total lewat CSS supaya
+       teks "Navigasi" tidak lagi muncul polos di atas daftar menu. */
+    [data-testid="stSidebar"] [data-testid="stRadio"] [data-testid="stWidgetLabel"] {
+        display:none !important;
+    }
+
+    /* BaseWeb (komponen dasar Streamlit) otomatis menebalkan/membesarkan
+       teks dan ikon pada opsi radio yang sedang dipilih. Dipaksa SAMA di
+       semua state supaya kotak menu tidak ikut membesar saat terpilih. */
+    [data-testid="stSidebar"] [data-testid="stRadio"] label {
+        width:100%;
+        box-sizing:border-box;
+    }
+    [data-testid="stSidebar"] [data-testid="stRadio"] label div[data-testid="stMarkdownContainer"] p {
+        font-size:14px !important;
+        font-weight:500 !important;
+        line-height:1.3 !important;
+        margin:0 !important;
+    }
+    [data-testid="stSidebar"] [data-testid="stRadio"] label svg {
+        width:18px !important;
+        height:18px !important;
+        flex-shrink:0;
+    }
+
     .brand-mark {display:flex;align-items:center;gap:12px;padding:5px 0 28px;}
     .brand-icon {width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:13px;background:linear-gradient(145deg,#42d6c5,#3984f6);color:#071522;font-size:23px;font-weight:900;box-shadow:0 8px 28px #1e8d9c44;}
     .brand-name {font-family:'Manrope',sans-serif;color:#f4f8ff;font-size:19px;line-height:1.1;font-weight:800;letter-spacing:-.6px;}
@@ -61,7 +99,24 @@ st.markdown(
     .page-subtitle {color:var(--muted);font-size:13px;line-height:1.65;margin-top:10px;margin-bottom:26px;max-width:780px;}
     .section-heading {font-family:'Manrope',sans-serif;color:#eaf2ff;font-size:16px;font-weight:700;letter-spacing:-.25px;margin:0 0 5px;}
     .section-caption {color:var(--muted);font-size:12px;line-height:1.55;margin-bottom:16px;}
+
+    /* --- Panel ---------------------------------------------------
+       Dipakai lewat st.container(border=True), BUKAN lagi lewat
+       st.markdown('<div class="panel">') yang dibuka-tutup manual.
+       Streamlit membungkus setiap container berbingkai dengan
+       elemen ber-testid stVerticalBlockBorderWrapper; selector di
+       bawah menata ulang bingkai bawaan itu supaya tampilannya sama
+       seperti kelas .panel yang didesain semula. */
+    div[data-testid="stVerticalBlockBorderWrapper"] {
+        background:linear-gradient(145deg,#142238,#111c2e)!important;
+        border:1px solid var(--border)!important;
+        border-radius:16px!important;
+        box-shadow:0 12px 32px #02081735;
+    }
+    div[data-testid="stVerticalBlockBorderWrapper"] > div {padding:5px 6px;}
+    /* Kelas .panel tetap disediakan untuk kompatibilitas, tidak dipakai lagi di app ini. */
     .panel {background:linear-gradient(145deg,#142238,#111c2e);border:1px solid var(--border);border-radius:16px;padding:21px 22px;box-shadow:0 12px 32px #02081735;margin-bottom:16px;}
+
     .metric-card {background:linear-gradient(145deg,#172943,#111c2e);border:1px solid #2a405e;border-radius:15px;padding:18px 19px;min-height:112px;box-shadow:0 10px 28px #02081730;position:relative;overflow:hidden;}
     .metric-card:before {content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(180deg,var(--cyan),var(--blue));}
     .metric-label {color:#91a5bf;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.15px;}
@@ -236,6 +291,13 @@ def page_header(eyebrow, title, subtitle):
     )
 
 
+def section_title(judul, keterangan=None):
+    """Judul + keterangan kecil di dalam sebuah panel/container."""
+    st.markdown(f'<div class="section-heading">{judul}</div>', unsafe_allow_html=True)
+    if keterangan:
+        st.markdown(f'<div class="section-caption">{keterangan}</div>', unsafe_allow_html=True)
+
+
 # ---------------------------------------------------------------------
 # NAVIGASI
 # ---------------------------------------------------------------------
@@ -322,48 +384,47 @@ if halaman == "Dashboard":
     left, right = st.columns([1.35, 1])
 
     with left:
-        st.markdown('<div class="panel">', unsafe_allow_html=True)
-        st.markdown('<div class="section-heading">Tentang CreditWise</div>', unsafe_allow_html=True)
-        st.markdown(
-            """
-            Platform analisis yang membantu memperkirakan tingkat risiko kredit
-            berdasarkan karakteristik dan riwayat pemohon. Sistem menggunakan
-            model **Naive Bayes** yang telah dilatih pada dataset
-            **South German Credit**.
-            """
-        )
-        st.markdown("</div>", unsafe_allow_html=True)
+        # Seluruh judul + isi panel ditulis DI DALAM satu blok `with`
+        # yang sama, supaya benar-benar terbungkus satu container,
+        # bukan jadi tiga blok lepas seperti sebelumnya.
+        with st.container(border=True):
+            section_title("Tentang CreditWise")
+            st.markdown(
+                """
+                Platform analisis yang membantu memperkirakan tingkat risiko kredit
+                berdasarkan karakteristik dan riwayat pemohon. Sistem menggunakan
+                model **Naive Bayes** yang telah dilatih pada dataset
+                **South German Credit**.
+                """
+            )
 
-        st.markdown('<div class="panel">', unsafe_allow_html=True)
-        st.markdown('<div class="section-heading">Alur analisis</div>', unsafe_allow_html=True)
-        st.markdown(
-            """
-            1. Masukkan informasi dan karakteristik pemohon.
-            2. Sistem memproses data menggunakan pipeline model.
-            3. Model menghasilkan klasifikasi risiko dan nilai peluang kelas.
-            4. Tinjau hasil sebagai bahan analisis pendukung.
-            """
-        )
-        st.markdown("</div>", unsafe_allow_html=True)
+        with st.container(border=True):
+            section_title("Alur analisis")
+            st.markdown(
+                """
+                1. Masukkan informasi dan karakteristik pemohon.
+                2. Sistem memproses data menggunakan pipeline model.
+                3. Model menghasilkan klasifikasi risiko dan nilai peluang kelas.
+                4. Tinjau hasil sebagai bahan analisis pendukung.
+                """
+            )
 
     with right:
-        st.markdown('<div class="panel">', unsafe_allow_html=True)
-        st.markdown('<div class="section-heading">Informasi model</div>', unsafe_allow_html=True)
-        st.write("**Nama model**")
-        st.write(meta.get("nama_model", "—"))
-        st.write("**Tanggal model dibuat**")
-        st.write(meta.get("tanggal_dibuat", "—"))
-        st.write("**Versi scikit-learn saat training**")
-        st.write(meta.get("versi_sklearn", "—"))
-        st.write("**Jumlah fitur numerik**")
-        st.write(len(meta.get("fitur_numerik", [])))
-        st.write("**Jumlah fitur kategorikal**")
-        st.write(len(meta.get("fitur_kategorik", [])))
-        st.markdown("</div>", unsafe_allow_html=True)
+        with st.container(border=True):
+            section_title("Informasi model")
+            st.write("**Nama model**")
+            st.write(meta.get("nama_model", "—"))
+            st.write("**Tanggal model dibuat**")
+            st.write(meta.get("tanggal_dibuat", "—"))
+            st.write("**Versi scikit-learn saat training**")
+            st.write(meta.get("versi_sklearn", "—"))
+            st.write("**Jumlah fitur numerik**")
+            st.write(len(meta.get("fitur_numerik", [])))
+            st.write("**Jumlah fitur kategorikal**")
+            st.write(len(meta.get("fitur_kategorik", [])))
 
     st.markdown("<br>", unsafe_allow_html=True)
-    st.markdown('<div class="section-heading">Mulai analisis</div>', unsafe_allow_html=True)
-    st.markdown('<div class="section-caption">Pilih alur kerja sesuai kebutuhan pemrosesan data.</div>', unsafe_allow_html=True)
+    section_title("Mulai analisis", "Pilih alur kerja sesuai kebutuhan pemrosesan data.")
     q1, q2 = st.columns(2)
     with q1:
         with st.container(border=True):
@@ -400,8 +461,7 @@ elif halaman == "Prediksi Individu":
     )
 
     with st.form("form_prediksi_individu"):
-        st.markdown('<div class="section-heading">01 · Informasi finansial</div>', unsafe_allow_html=True)
-        st.markdown('<div class="section-caption">Informasi pinjaman dan kondisi keuangan pemohon.</div>', unsafe_allow_html=True)
+        section_title("01 · Informasi finansial", "Informasi pinjaman dan kondisi keuangan pemohon.")
 
         finansial = ["duration", "amount", "status", "savings", "installment_rate"]
         cols = st.columns(2)
@@ -411,8 +471,7 @@ elif halaman == "Prediksi Individu":
                 isian[kolom] = render_field(kolom)
 
         st.markdown("---")
-        st.markdown('<div class="section-heading">02 · Riwayat dan profil</div>', unsafe_allow_html=True)
-        st.markdown('<div class="section-caption">Riwayat kredit, usia, pekerjaan, dan kondisi personal.</div>', unsafe_allow_html=True)
+        section_title("02 · Riwayat dan profil", "Riwayat kredit, usia, pekerjaan, dan kondisi personal.")
 
         profil = [
             "age", "credit_history", "employment_duration", "present_residence",
@@ -424,8 +483,7 @@ elif halaman == "Prediksi Individu":
                 isian[kolom] = render_field(kolom)
 
         st.markdown("---")
-        st.markdown('<div class="section-heading">03 · Informasi tambahan</div>', unsafe_allow_html=True)
-        st.markdown('<div class="section-caption">Tujuan kredit, tempat tinggal, dan informasi pendukung lainnya.</div>', unsafe_allow_html=True)
+        section_title("03 · Informasi tambahan", "Tujuan kredit, tempat tinggal, dan informasi pendukung lainnya.")
 
         tambahan = [
             "telephone", "foreign_worker", "purpose", "personal_status_sex",
@@ -458,8 +516,7 @@ elif halaman == "Prediksi Individu":
         label_hasil = label_kelas.get(str(hasil), str(hasil))
 
         st.markdown("<br>", unsafe_allow_html=True)
-        st.markdown('<div class="section-heading">Hasil analisis</div>', unsafe_allow_html=True)
-        st.markdown('<div class="section-caption">Output klasifikasi berdasarkan model yang aktif.</div>', unsafe_allow_html=True)
+        section_title("Hasil analisis", "Output klasifikasi berdasarkan model yang aktif.")
 
         if label_hasil == "good":
             st.markdown(
@@ -501,23 +558,21 @@ elif halaman == "Prediksi Individu":
 
             a, b = st.columns([1.1, 1])
             with a:
-                st.markdown('<div class="panel">', unsafe_allow_html=True)
-                st.markdown('<div class="section-heading">Distribusi peluang kelas</div>', unsafe_allow_html=True)
-                st.bar_chart(hasil_peluang, use_container_width=True)
-                st.caption(
-                    "Nilai peluang merupakan keluaran internal model Naive Bayes, "
-                    "bukan probabilitas risiko aktual."
-                )
-                st.markdown("</div>", unsafe_allow_html=True)
+                with st.container(border=True):
+                    section_title("Distribusi peluang kelas")
+                    st.bar_chart(hasil_peluang, use_container_width=True)
+                    st.caption(
+                        "Nilai peluang merupakan keluaran internal model Naive Bayes, "
+                        "bukan probabilitas risiko aktual."
+                    )
 
             with b:
-                st.markdown('<div class="panel">', unsafe_allow_html=True)
-                st.markdown('<div class="section-heading">Rincian prediksi</div>', unsafe_allow_html=True)
-                for kelas, nilai in zip(nama_kelas, peluang):
-                    st.write(f"**{kelas.upper()}**")
-                    st.progress(float(nilai))
-                    st.caption(f"{nilai * 100:.2f}%")
-                st.markdown("</div>", unsafe_allow_html=True)
+                with st.container(border=True):
+                    section_title("Rincian prediksi")
+                    for kelas, nilai in zip(nama_kelas, peluang):
+                        st.write(f"**{kelas.upper()}**")
+                        st.progress(float(nilai))
+                        st.caption(f"{nilai * 100:.2f}%")
 
         with st.expander("Lihat data input yang diproses"):
             st.dataframe(baris, use_container_width=True, hide_index=True)
@@ -541,22 +596,23 @@ elif halaman == "Prediksi Massal":
 
     c1, c2 = st.columns([1.35, 1])
     with c1:
-        st.markdown('<div class="panel">', unsafe_allow_html=True)
-        st.markdown('<div class="section-heading">Unggah dataset</div>', unsafe_allow_html=True)
-        st.markdown(
-            "File harus berformat CSV dan memiliki seluruh kolom fitur yang digunakan "
-            "saat model dilatih."
-        )
-        berkas = st.file_uploader("Pilih file CSV", type=["csv"], help="Pastikan header kolom sesuai dengan dataset training.")
-        st.markdown("</div>", unsafe_allow_html=True)
+        with st.container(border=True):
+            section_title("Unggah dataset")
+            st.markdown(
+                "File harus berformat CSV dan memiliki seluruh kolom fitur yang digunakan "
+                "saat model dilatih."
+            )
+            berkas = st.file_uploader(
+                "Pilih file CSV", type=["csv"],
+                help="Pastikan header kolom sesuai dengan dataset training.",
+            )
     with c2:
-        st.markdown('<div class="panel">', unsafe_allow_html=True)
-        st.markdown('<div class="section-heading">Persyaratan data</div>', unsafe_allow_html=True)
-        st.write(f"**{len(meta['kolom_input'])} fitur input** diperlukan.")
-        st.write(f"• {len(meta['fitur_numerik'])} fitur numerik")
-        st.write(f"• {len(meta['fitur_kategorik'])} fitur kategorikal")
-        st.caption("Kolom tambahan seperti y_aktual atau y_prediksi_colab tetap diperbolehkan.")
-        st.markdown("</div>", unsafe_allow_html=True)
+        with st.container(border=True):
+            section_title("Persyaratan data")
+            st.write(f"**{len(meta['kolom_input'])} fitur input** diperlukan.")
+            st.write(f"• {len(meta['fitur_numerik'])} fitur numerik")
+            st.write(f"• {len(meta['fitur_kategorik'])} fitur kategorikal")
+            st.caption("Kolom tambahan seperti y_aktual atau y_prediksi_colab tetap diperbolehkan.")
 
     if berkas is not None:
         try:
@@ -576,7 +632,7 @@ elif halaman == "Prediksi Massal":
             data_hasil["y_prediksi_aplikasi"] = model.predict(siap)
 
             st.markdown("<br>", unsafe_allow_html=True)
-            st.markdown('<div class="section-heading">Ringkasan pemrosesan</div>', unsafe_allow_html=True)
+            section_title("Ringkasan pemrosesan")
 
             total = len(data_hasil)
             prediksi = data_hasil["y_prediksi_aplikasi"].astype(str)
@@ -608,7 +664,7 @@ elif halaman == "Prediksi Massal":
                     )
 
             st.markdown("<br>", unsafe_allow_html=True)
-            st.markdown('<div class="section-heading">Hasil prediksi dataset</div>', unsafe_allow_html=True)
+            section_title("Hasil prediksi dataset")
             st.dataframe(data_hasil, use_container_width=True, hide_index=True)
 
             csv = data_hasil.to_csv(index=False).encode("utf-8-sig")
@@ -631,14 +687,13 @@ elif halaman == "Tentang Model":
         "Informasi teknis, performa pengujian, dan batasan penggunaan model.",
     )
 
-    st.markdown('<div class="panel">', unsafe_allow_html=True)
-    st.markdown('<div class="section-heading">Model yang digunakan</div>', unsafe_allow_html=True)
-    st.write(f"**{meta.get('nama_model', '—')}**")
-    st.write(
-        "Model mempelajari pola dari dataset South German Credit untuk "
-        "mengklasifikasikan pemohon ke dalam kelas risiko bad atau good."
-    )
-    st.markdown("</div>", unsafe_allow_html=True)
+    with st.container(border=True):
+        section_title("Model yang digunakan")
+        st.write(f"**{meta.get('nama_model', '—')}**")
+        st.write(
+            "Model mempelajari pola dari dataset South German Credit untuk "
+            "mengklasifikasikan pemohon ke dalam kelas risiko bad atau good."
+        )
 
     metrik = meta.get("metrik_uji", {})
     a, b = st.columns(2)
